@@ -1,0 +1,31 @@
+node_modules/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Build and generated output
+dist/
+build/
+coverage/
+.next/
+out/
+*.tsbuildinfo
+
+# Agent runtime/cache artifacts
+.modemnp-ai/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# OS/editor local files
+.DS_Store
+Thumbs.db
+.vscode/
+!.vscode/extensions.json
+!.vscode/settings.json

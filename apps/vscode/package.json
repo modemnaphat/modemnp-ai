@@ -1,0 +1,69 @@
+{
+  "name": "@modemnp-ai/vscode-extension",
+  "displayName": "ModemNP AI",
+  "description": "ModemNP AI chat participant for VS Code.",
+  "version": "0.0.0",
+  "type": "module",
+  "private": true,
+  "main": "./src/extension.ts",
+  "engines": {
+    "vscode": "^1.100.0"
+  },
+  "activationEvents": [
+    "onChatParticipant:modemnp-ai.agent"
+  ],
+  "contributes": {
+    "chatParticipants": [
+      {
+        "id": "modemnp-ai.agent",
+        "fullName": "ModemNP AI",
+        "name": "modem",
+        "description": "Work with your codebase using ModemNP AI.",
+        "isSticky": true,
+        "commands": [
+          {
+            "name": "plan",
+            "description": "Create a scoped execution plan"
+          },
+          {
+            "name": "status",
+            "description": "Show agent session status"
+          },
+          {
+            "name": "tools",
+            "description": "Show available tools"
+          },
+          {
+            "name": "model",
+            "description": "Show or select a model"
+          },
+          {
+            "name": "compact",
+            "description": "Compact older conversation context"
+          }
+        ]
+      }
+    ],
+    "configuration": {
+      "title": "ModemNP AI",
+      "properties": {
+        "modemnp.model": {
+          "type": "string",
+          "default": "",
+          "description": "Optional OpenRouter model id to use by default. Leave empty for auto fallback."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run typecheck -w @modemnp-ai/vscode-extension"
+  },
+  "dependencies": {
+    "@modemnp-ai/core": "0.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^25.9.1",
+    "@types/vscode": "^1.120.0"
+  }
+}
